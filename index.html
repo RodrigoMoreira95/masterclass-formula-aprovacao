@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Masterclass A Fórmula da Aprovação</title>
+<meta name="description" content="Descubra a fórmula para buscar 90%+ de acertos nas provas de residência médica e conheça o cronograma estratégico de estudos para extrair mais resultado das únicas horas que você tem disponíveis.">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Masterclass A Fórmula da Aprovação · Acerte mais. Estude menos. Acelere sua aprovação.">
+<meta property="og:description" content="Descubra a fórmula para buscar 90%+ de acertos nas provas de residência médica e conheça o cronograma estratégico de estudos para extrair mais resultado das únicas horas que você tem disponíveis.">
+<meta property="og:url" content="https://rodrigomoreira95.github.io/masterclass-formula-aprovacao/">
+<meta property="og:image" content="https://rodrigomoreira95.github.io/masterclass-formula-aprovacao/img/compartilhamento.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="img/favicon-180.png">
+<!-- Fontes: preload de todos os arquivos (até 4), quando eles estiverem em fontes/ -->
+<link rel="preload" href="fontes/plus-jakarta-sans-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fontes/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fontes/inter-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<!-- Scripts: todo JavaScript carrega depois da primeira interação, pelo carregador no fim do <head>.
+     O arquivo leva data-atrasar e data-src no lugar do src. O que fica fora do atraso entra
+     com src e defer, e leva data-fora-do-atraso. -->
+<!-- efeitos: as bibliotecas (GSAP e ScrollTrigger), num arquivo só, no atraso -->
+<script data-atrasar data-src="js/bibliotecas.js"></script>
+<script data-atrasar data-src="script.js"></script>
+<!-- rastreamento: o código do Google Tag Manager (ou do pixel) entra aqui, na etapa 6, preso ao consentimento,
+     com type="text/consentimento" e data-consentimento no <script>, seguido do script do consentimento (skills/lgpd.md) -->
+<script>
+/* ===== carregador dos scripts ===== */
+// Todo JavaScript carrega depois da primeira interação (toque, clique, tecla, roda ou movimento do
+// mouse), na ordem da página, para não pesar na carga. O arquivo atrasado leva data-atrasar e data-src
+// no lugar do src, e o código escrito na página leva data-atrasar e type="text/atrasado". O que fica
+// fora do atraso entra do jeito normal e leva data-fora-do-atraso.
+(() => {
+  const html = document.documentElement;
+  // A classe js liga o estado inicial dos efeitos. Com o script.js atrasado, ela entra só quando ele
+  // roda, e a página aparece pronta até a primeira interação.
+  if (!document.querySelector('script[data-atrasar][data-src$="script.js"]')) html.classList.add('js');
+
+  const INTERACOES = ['pointerdown', 'keydown', 'touchstart', 'wheel', 'mousemove'];
+  let pronto = false;
+  const pendentes = [];
+  const carregar = () => {
+    INTERACOES.forEach((ev) => removeEventListener(ev, carregar, { passive: true }));
+    if (window.CriativiaAtrasado) return;
+    window.CriativiaAtrasado = true;
+    window.CriativiaInteracao = performance.now();
+    const fila = [...document.querySelectorAll('script[data-atrasar]')];
+    const proximo = () => {
+      const original = fila.shift();
+      if (!original) {
+        pronto = true;
+        pendentes.splice(0).forEach((el) => (el.tagName === 'FORM' ? el.requestSubmit() : el.click()));
+        return;
+      }
+      const novo = document.createElement('script');
+      novo.setAttribute('data-depois', '');
+      if (original.dataset.src) {
+        novo.src = original.dataset.src;
+        novo.onload = novo.onerror = proximo;
+        original.after(novo);
+      } else {
+        novo.textContent = original.textContent;
+        original.after(novo);
+        proximo();
+      }
+    };
+    proximo();
+  };
+  INTERACOES.forEach((ev) => addEventListener(ev, carregar, { passive: true }));
+
+  // Um clique num botão rastreado ou um envio de formulário antes de os scripts chegarem espera por
+  // eles e acontece logo depois, com o destino, a campanha e o evento. O clique também conta como
+  // interação, para quem navega pelo leitor de tela.
+  const segurar = (ev) => {
+    if (pronto) return;
+    const alvo = ev.type === 'submit' ? ev.target : ev.target.closest && ev.target.closest('[data-evento]');
+    if (!alvo) return;
+    ev.preventDefault();
+    if (!pendentes.includes(alvo)) pendentes.push(alvo);
+    carregar();
+  };
+  addEventListener('click', segurar, true);
+  addEventListener('submit', segurar, true);
+})();
+/* ===== fim do carregador dos scripts ===== */
+</script>
+<!-- JSON-LD: o tipo do negócio, o FAQPage com as perguntas da página, o Organization e o WebPage com as datas de publicação e de atualização -->
+</head>
+<body>
+<!-- ===== ícones ===== -->
+<!-- O conjunto de ícones do design system (design-system/elementos/icones.svg), usado com <use href="#i-..."> -->
+<svg class="icones" aria-hidden="true" focusable="false" hidden>
+  <symbol id="i-alvo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".5"/></symbol>
+  <symbol id="i-banca" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6zM6 10v10M12 10v10M18 10v10M4 20h16"/></symbol>
+  <symbol id="i-calendario" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></symbol>
+  <symbol id="i-relogio" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-monitor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M9 21h6M12 17v4"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></symbol>
+  <symbol id="i-mais" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+</svg>
+<!-- ===== fim dos ícones ===== -->
+<main>
+
+<!-- ===== seção: hero ===== -->
+<section class="hero" id="hero">
+  <p class="faixa-topo">EXCLUSIVO PARA MÉDICOS E ESTUDANTES DE MEDICINA QUE BUSCAM A APROVAÇÃO NA RESIDÊNCIA</p>
+  <div class="container hero__moldura">
+    <div class="painel tema-painel hero-dividido">
+      <div class="hero-dividido__grade">
+        <div class="hero-dividido__texto">
+          <img class="hero__logo" src="img/logo-masterclass-400.webp" srcset="img/logo-masterclass-400.webp 400w, img/logo-masterclass-800.webp 800w" sizes="17rem" width="800" height="212" alt="Masterclass A Fórmula da Aprovação" data-primeira-tela style="--atraso: 0ms">
+          <h1 class="t-h1 hero-dividido__titulo">Acerte mais. Estude menos. Acelere sua <span class="marca">aprovação.</span></h1>
+          <div class="hero__paragrafos" data-primeira-tela style="--atraso: 120ms">
+            <p class="t-corpo">Descubra a fórmula para buscar 90%+ de acertos nas provas de residência médica e conheça o cronograma estratégico de estudos para extrair mais resultado das únicas horas que você tem disponíveis.</p>
+            <p class="t-corpo">Mesmo que você precise conciliar sua preparação com plantões ou internato.</p>
+          </div>
+          <p class="hero__quando" data-primeira-tela style="--atraso: 240ms"><span class="icone-caixa" aria-hidden="true"><svg class="icone"><use href="#i-calendario"/></svg></span><span>26/11/2026 | 20h | ONLINE E GRATUITO</span></p>
+          <div class="hero-dividido__acoes" data-primeira-tela style="--atraso: 320ms">
+            <a class="botao" href="#" data-evento="destino" data-origem="hero">QUERO ACESSAR A FÓRMULA DA APROVAÇÃO</a>
+          </div>
+        </div>
+        <div class="hero-dividido__cena">
+          <div class="hero-dividido__quadro" data-primeira-tela style="--atraso: 150ms; --entra-y: 0px; --entra-escala: 0.96; --entra-opacidade: 1">
+            <div class="hero-dividido__forma" aria-hidden="true"></div>
+            <img class="hero-dividido__pessoa" src="img/hero-thiago-600.webp" srcset="img/hero-thiago-600.webp 1x, img/hero-thiago-1200.webp 2x" alt="Dr. Thiago Rosa, de jaleco branco e estetoscópio, sorrindo com os braços cruzados" width="600" height="840" data-olhos="0.217" style="--olhos: 0.217" fetchpriority="high">
+          </div>
+          <div class="hero-dividido__cartao hero-dividido__cartao--1" aria-hidden="true" data-primeira-tela style="--atraso: 480ms">
+            <span class="hero__bolhas"><span class="bolha">A</span><span class="bolha">B</span><span class="bolha bolha--marcada">C</span><span class="bolha">D</span><span class="bolha">E</span></span>
+          </div>
+          <div class="hero-dividido__cartao hero-dividido__cartao--2" data-primeira-tela style="--atraso: 560ms">
+            <div class="hero__acertos">buscar 90%+ de acertos<div class="barra" aria-hidden="true"><i style="--valor: 0.9"></i></div></div>
+          </div>
+          <div class="hero-dividido__cartao hero-dividido__cartao--3" data-primeira-tela style="--atraso: 640ms">
+            <ul class="hero__pilares">
+              <li><span class="icone-caixa" aria-hidden="true"><svg class="icone"><use href="#i-alvo"/></svg></span>A Fórmula da Aprovação</li>
+              <li><span class="icone-caixa" aria-hidden="true"><svg class="icone"><use href="#i-banca"/></svg></span>O Domínio da Banca</li>
+              <li><span class="icone-caixa" aria-hidden="true"><svg class="icone"><use href="#i-relogio"/></svg></span>O Cronograma de Aceleração</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ===== fim da seção: hero ===== -->
+
+<!-- ===== seção: formula ===== -->
+<section class="secao formula" id="formula">
+  <div class="container formula__grade">
+    <div class="formula__visual" data-entra>
+      <img class="formula__foto" src="img/formula-estudo-560.webp" srcset="img/formula-estudo-560.webp 560w, img/formula-estudo-1120.webp 1120w" sizes="(max-width: 1024px) 100vw, 34rem" width="1120" height="1500" alt="Mesa de estudo perto da janela, com um caderno de questões aberto, um marca-texto dourado, um estetoscópio, uma caneca de café e um caderno azul-marinho" loading="lazy">
+      <div class="formula__cartao cartao-resposta" aria-hidden="true">
+        <div><small>01</small><i></i><i></i><i class="on"></i><i></i><i></i></div>
+        <div><small>02</small><i class="on"></i><i></i><i></i><i></i><i></i></div>
+        <div><small>03</small><i></i><i></i><i></i><i class="on"></i><i></i></div>
+        <div><small>04</small><i></i><i class="on"></i><i></i><i></i><i></i></div>
+        <div><small>05</small><i></i><i></i><i class="on"></i><i></i><i></i></div>
+        <div><small>06</small><i></i><i></i><i></i><i></i><i class="on"></i></div>
+      </div>
+    </div>
+    <div class="formula__texto">
+      <div data-entra>
+        <h2 class="t-h2">Finalmente revelada: a Fórmula da <span class="marca">Aprovação.</span></h2>
+        <p class="t-sub formula__sub">O que os cursinhos tradicionais não te ensinam, Dr. Thiago Rosa vai revelar.</p>
+      </div>
+      <div class="formula__corpo" data-entra>
+        <p class="t-corpo">Existe uma lógica por trás das provas de residência médica. E existe uma fórmula para transformar essa lógica em mais acertos, sem precisar aumentar suas horas de estudo.</p>
+        <p class="t-corpo">Enquanto os cursinhos tradicionais apostam no volume de conteúdo, essa fórmula aposta na precisão.</p>
+        <p class="t-corpo">Nesta Masterclass exclusiva e gratuita, você terá acesso à estratégia de preparação que já contribuiu para centenas de aprovações em residência médica.</p>
+        <p class="t-corpo">Uma fórmula para:</p>
+      </div>
+      <ul class="formula__lista" data-entra>
+        <li><span class="icone-caixa" aria-hidden="true"><svg class="icone"><use href="#i-check"/></svg></span><span class="t-corpo">Acertar mais questões sem precisar estudar toda a medicina.</span></li>
+        <li><span class="icone-caixa" aria-hidden="true"><svg class="icone"><use href="#i-check"/></svg></span><span class="t-corpo">Potencializar seu percentual de acertos mesmo tendo pouco tempo para se dedicar.</span></li>
+        <li><span class="icone-caixa" aria-hidden="true"><svg class="icone"><use href="#i-check"/></svg></span><span class="t-corpo">Ter um cronograma estratégico de estudos que acelere sua preparação, do dia zero até a prova.</span></li>
+      </ul>
+      <div class="formula__acao" data-entra>
+        <a class="botao" href="#" data-evento="destino" data-origem="formula">QUERO ACESSAR A FÓRMULA DA APROVAÇÃO</a>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ===== fim da seção: formula ===== -->
+
+<!-- ===== seção: evento ===== -->
+<section class="secao evento" id="evento">
+  <div class="container">
+    <div class="titulo-bloco titulo-bloco--centro" data-entra>
+      <h2 class="t-h2">O que vou revelar durante o <span class="marca">evento:</span></h2>
+    </div>
+    <div class="etapas evento__etapas" data-trilha>
+      <div class="etapa" data-trilha-etapa>
+        <span class="etapa__no" data-trilha-no></span>
+        <div class="card tema-escuro etapa__card" data-entra>
+          <h3 class="t-h3">01 | A FÓRMULA DA APROVAÇÃO</h3>
+          <ul class="t-corpo">
+            <li>A estratégia por trás dos 90%+ de acertos.</li>
+            <li>Como extrair mais resultado em menos tempo.</li>
+          </ul>
+          <div class="etapa__visual" aria-hidden="true"><img src="img/evento-01-400.webp" srcset="img/evento-01-400.webp 400w, img/evento-01-800.webp 800w" sizes="(max-width: 767px) 18rem, 22rem" width="800" height="617" alt="" loading="lazy"></div>
+        </div>
+      </div>
+      <div class="etapa" data-trilha-etapa>
+        <span class="etapa__no" data-trilha-no></span>
+        <div class="card tema-tonal etapa__card" data-entra>
+          <h3 class="t-h3">02 | O DOMÍNIO DA BANCA</h3>
+          <ul class="t-corpo">
+            <li>O que você realmente precisa estudar para suas provas-alvo.</li>
+            <li>Como se preparar para acertar aquilo que sua banca mais cobra.</li>
+          </ul>
+          <div class="etapa__visual" aria-hidden="true"><img src="img/evento-02-400.webp" srcset="img/evento-02-400.webp 400w, img/evento-02-800.webp 800w" sizes="(max-width: 767px) 18rem, 22rem" width="800" height="668" alt="" loading="lazy"></div>
+        </div>
+      </div>
+      <div class="etapa" data-trilha-etapa>
+        <span class="etapa__no" data-trilha-no></span>
+        <div class="card tema-branco etapa__card" data-entra>
+          <h3 class="t-h3">03 | O CRONOGRAMA DE ACELERAÇÃO</h3>
+          <ul class="t-corpo">
+            <li>A sequência estratégica de estudos do dia zero até a prova.</li>
+            <li>Como organizar sua preparação de acordo com sua rotina e seus objetivos.</li>
+          </ul>
+          <div class="etapa__visual" aria-hidden="true"><img src="img/evento-03-400.webp" srcset="img/evento-03-400.webp 400w, img/evento-03-800.webp 800w" sizes="(max-width: 767px) 18rem, 22rem" width="800" height="553" alt="" loading="lazy"></div>
+        </div>
+      </div>
+    </div>
+    <div class="acao-centro" data-entra>
+      <a class="botao" href="#" data-evento="destino" data-origem="evento">QUERO ACESSAR A FÓRMULA DA APROVAÇÃO</a>
+    </div>
+  </div>
+</section>
+<!-- ===== fim da seção: evento ===== -->
+
+<!-- ===== seção: para-quem ===== -->
+<section class="secao tema-branco para-quem" id="para-quem">
+  <div class="container">
+    <div class="titulo-bloco titulo-bloco--centro" data-entra>
+      <h2 class="t-h2">Se a residência médica é o seu próximo grande objetivo, este evento é <span class="marca">para você.</span></h2>
+    </div>
+    <div class="bento para-quem__bento">
+      <article class="bento__card bento--7 card tema-escuro para-quem__card" data-entra>
+        <span class="bolha bolha--marcada" aria-hidden="true">A</span>
+        <div><h3 class="t-h3">QUERO PASSAR DE PRIMEIRA</h3><p class="t-corpo">Estou no internato ou acabei de me formar e quero começar minha preparação da maneira certa.</p></div>
+        <div class="para-quem__visual" aria-hidden="true"><img src="img/para-quem-a-300.webp" srcset="img/para-quem-a-300.webp 1x, img/para-quem-a-600.webp 2x" width="780" height="600" alt="" loading="lazy"></div>
+      </article>
+      <article class="bento__card bento--5 card tema-tonal para-quem__card" data-entra>
+        <span class="bolha bolha--marcada" aria-hidden="true">B</span>
+        <div><h3 class="t-h3">QUERO ACERTAR MAIS</h3><p class="t-corpo">Já estou estudando, mas meu percentual de acertos não evolui na velocidade que deveria.</p></div>
+        <div class="para-quem__visual" aria-hidden="true"><img src="img/para-quem-b-300.webp" srcset="img/para-quem-b-300.webp 1x, img/para-quem-b-600.webp 2x" width="423" height="600" alt="" loading="lazy"></div>
+      </article>
+      <article class="bento__card bento--4 card tema-claro para-quem__card" data-entra>
+        <span class="bolha bolha--marcada" aria-hidden="true">C</span>
+        <div><h3 class="t-h3">QUERO ESTUDAR MENOS</h3><p class="t-corpo">Preciso conciliar plantões e estudos e quero extrair o máximo de resultado do tempo que tenho disponível.</p></div>
+        <div class="para-quem__visual" aria-hidden="true"><img src="img/para-quem-c-300.webp" srcset="img/para-quem-c-300.webp 1x, img/para-quem-c-600.webp 2x" width="292" height="600" alt="" loading="lazy"></div>
+      </article>
+      <article class="bento__card bento--4 card tema-tonal para-quem__card" data-entra>
+        <span class="bolha bolha--marcada" aria-hidden="true">D</span>
+        <div><h3 class="t-h3">QUERO UM CRONOGRAMA</h3><p class="t-corpo">Estou cansado de não saber o que estudar, acumular revisões e viver tentando recuperar o atraso.</p></div>
+        <div class="para-quem__visual" aria-hidden="true"><img src="img/para-quem-d-300.webp" srcset="img/para-quem-d-300.webp 1x, img/para-quem-d-600.webp 2x" width="701" height="600" alt="" loading="lazy"></div>
+      </article>
+      <article class="bento__card bento--4 card tema-claro para-quem__card" data-entra>
+        <span class="bolha bolha--marcada" aria-hidden="true">E</span>
+        <div><h3 class="t-h3">QUERO QUE ESTA SEJA MINHA ÚLTIMA PREPARAÇÃO</h3><p class="t-corpo">Já enfrentei uma reprovação e não quero adiar mais um ano o início da minha carreira como especialista.</p></div>
+        <div class="para-quem__visual" aria-hidden="true"><img style="--objeto-altura: 10.5rem" src="img/para-quem-e-300.webp" srcset="img/para-quem-e-300.webp 1x, img/para-quem-e-600.webp 2x" width="678" height="600" alt="" loading="lazy"></div>
+      </article>
+    </div>
+    <div class="acao-centro" data-entra>
+      <a class="botao" href="#" data-evento="destino" data-origem="para-quem">QUERO ACESSAR A FÓRMULA DA APROVAÇÃO</a>
+    </div>
+  </div>
+</section>
+<!-- ===== fim da seção: para-quem ===== -->
+
+<!-- ===== seção: quem ===== -->
+<section class="secao quem" id="quem">
+  <div class="container quem__grade">
+    <div class="quem__foto" data-entra>
+      <img class="quem__img" src="img/quem-thiago-corredor-560.webp" srcset="img/quem-thiago-corredor-560.webp 560w, img/quem-thiago-corredor-928.webp 928w" sizes="(max-width: 1024px) 100vw, 36rem" alt="Dr. Thiago Rosa no corredor do hospital, de jaleco e estetoscópio, com uma das mãos no bolso, sorrindo e olhando para o lado" width="928" height="1152" loading="lazy">
+      <div class="quem__cartao" aria-hidden="true">
+        <span class="quem__bolhas">
+          <span class="bolha bolha--marcada"><svg class="icone"><use href="#i-check"/></svg></span>
+          <span class="bolha bolha--marcada"><svg class="icone"><use href="#i-check"/></svg></span>
+          <span class="bolha bolha--marcada"><svg class="icone"><use href="#i-check"/></svg></span>
+          <span class="bolha bolha--marcada"><svg class="icone"><use href="#i-check"/></svg></span>
+          <span class="bolha bolha--marcada"><svg class="icone"><use href="#i-check"/></svg></span>
+        </span>
+        <span>cinco aprovações em neurologia</span>
+      </div>
+    </div>
+    <div class="quem__texto tema-painel" data-entra>
+      <h2 class="t-h2">Eu gostaria de ter descoberto essa fórmula antes da minha primeira <span class="marca">reprovação.</span></h2>
+      <p class="t-corpo">Prazer, sou Thiago Rosa.</p>
+      <p class="t-corpo">Médico neurologista pela Unicamp e fundador da Kedma Residência.</p>
+      <p class="t-corpo">Na minha primeira preparação, fiz o que a maioria dos candidatos faz: assisti a mais aulas, aumentei minhas horas de estudo e tentei estudar o máximo de conteúdos possível.</p>
+      <p class="t-corpo">E fui reprovado.</p>
+      <p class="t-corpo">Quando mudei minha forma de estudar, saí de um percentual abaixo dos 50% de acertos para conquistar cinco aprovações em neurologia.</p>
+      <p class="t-corpo">Desde então, dediquei os últimos seis anos a aprimorar essa estratégia e ajudar outros médicos a conquistarem suas residências.</p>
+      <p class="t-corpo">Nesta Masterclass, vou compartilhar com você aquilo que eu gostaria que tivessem me ensinado antes de começar a minha preparação.</p>
+    </div>
+  </div>
+</section>
+<!-- ===== fim da seção: quem ===== -->
+
+<!-- ===== seção: resultados ===== -->
+<section class="secao tema-branco resultados" id="resultados">
+  <div class="container">
+    <div class="titulo-bloco titulo-bloco--centro" data-entra>
+      <h2 class="t-h2">Na próxima lista de aprovados, o nome pode ser o <span class="marca">seu.</span></h2>
+    </div>
+    <ul class="faixa-numeros faixa-numeros--cartao" role="list" data-entra>
+      <li class="faixa-numeros__item"><strong class="faixa-numeros__valor"><span class="contador" data-contador="100">100</span><em>+</em></strong><span class="faixa-numeros__rotulo">centenas de aprovações.</span></li>
+      <li class="faixa-numeros__item"><strong class="faixa-numeros__valor"><span class="contador" data-contador="60">60</span></strong><span class="faixa-numeros__rotulo">instituições.</span></li>
+      <li class="faixa-numeros__item"><strong class="faixa-numeros__valor"><span class="contador" data-contador="25">25</span><em>+</em></strong><span class="faixa-numeros__rotulo">especialidades médicas.</span></li>
+      <li class="faixa-numeros__item"><strong class="faixa-numeros__valor"><span class="contador" data-contador="15">15</span><em>+</em></strong><span class="faixa-numeros__rotulo">estados brasileiros.</span></li>
+    </ul>
+    <div class="carrossel resultados__carrossel" data-carrossel role="region" aria-roledescription="carrossel" aria-label="Mural de aprovados" data-entra>
+      <div class="carrossel__palco" data-carrossel-palco>
+        <button type="button" class="carrossel__card" data-carrossel-card data-ampliar-src="img/carrossel-alvaro-ampliado-900.webp" data-ampliar-largura="900" data-ampliar-altura="1035" aria-label="Ampliar: Álvaro Bomfim conta que ficou em 5º lugar geral para neurologia no SUS BA e envia a lista de classificação" style="--d: -2; --a: 2"><img src="img/carrossel-alvaro-320.webp" srcset="img/carrossel-alvaro-320.webp 320w, img/carrossel-alvaro-640.webp 640w" sizes="(max-width: 767px) 15rem, 20rem" width="640" height="800" alt="Print de conversa no WhatsApp em que Álvaro Bomfim conta que ficou em 5º lugar geral para neurologia no SUS BA e envia a lista de classificação" loading="lazy"></button>
+        <button type="button" class="carrossel__card" data-carrossel-card data-ampliar-src="img/carrossel-beatriz-ampliado-900.webp" data-ampliar-largura="900" data-ampliar-altura="1028" aria-label="Ampliar: Bia Gasparotti conta que passou em primeiro lugar na PUC e agradece pela orientação" style="--d: -1; --a: 1"><img src="img/carrossel-beatriz-320.webp" srcset="img/carrossel-beatriz-320.webp 320w, img/carrossel-beatriz-640.webp 640w" sizes="(max-width: 767px) 15rem, 20rem" width="640" height="800" alt="Print de conversa no WhatsApp em que Bia Gasparotti conta que passou em primeiro lugar na PUC e agradece pela orientação" loading="lazy"></button>
+        <button type="button" class="carrossel__card" data-carrossel-card data-ampliar-src="img/carrossel-gabriel-ampliado-900.webp" data-ampliar-largura="900" data-ampliar-altura="1009" aria-label="Ampliar: Gabriel Postigo conta que foi aprovado pelo ENARE no Hospital do Tatuapé" style="--d: 0; --a: 0"><img src="img/carrossel-gabriel-320.webp" srcset="img/carrossel-gabriel-320.webp 320w, img/carrossel-gabriel-640.webp 640w" sizes="(max-width: 767px) 15rem, 20rem" width="640" height="800" alt="Print de conversa no WhatsApp em que Gabriel Postigo conta que foi aprovado pelo ENARE no Hospital do Tatuapé" loading="lazy"></button>
+        <button type="button" class="carrossel__card" data-carrossel-card data-ampliar-src="img/carrossel-enzo-ampliado-900.webp" data-ampliar-largura="900" data-ampliar-altura="1024" aria-label="Ampliar: Enzo Campos conta que foi aprovado em anestesiologia em Itajubá e em radiologia em Carapicuíba e agradece pela mentoria" style="--d: 1; --a: 1"><img src="img/carrossel-enzo-320.webp" srcset="img/carrossel-enzo-320.webp 320w, img/carrossel-enzo-640.webp 640w" sizes="(max-width: 767px) 15rem, 20rem" width="640" height="800" alt="Print de conversa no WhatsApp em que Enzo Campos conta que foi aprovado em anestesiologia em Itajubá e em radiologia em Carapicuíba e agradece pela mentoria" loading="lazy"></button>
+        <button type="button" class="carrossel__card" data-carrossel-card data-ampliar-src="img/carrossel-joao-ampliado-900.webp" data-ampliar-largura="900" data-ampliar-altura="846" aria-label="Ampliar: um aluno conta que passou para cirurgia geral na prova da SMS-JP" style="--d: 2; --a: 2"><img src="img/carrossel-joao-320.webp" srcset="img/carrossel-joao-320.webp 320w, img/carrossel-joao-640.webp 640w" sizes="(max-width: 767px) 15rem, 20rem" width="640" height="800" alt="Print de conversa no WhatsApp em que um aluno conta que passou para cirurgia geral na prova da SMS-JP" loading="lazy"></button>
+      </div>
+      <div class="carrossel__controles">
+        <button type="button" class="carrossel__seta carrossel__seta--anterior" data-carrossel-anterior aria-label="Print anterior"><svg class="icone" aria-hidden="true"><use href="#i-seta"/></svg></button>
+        <button type="button" class="carrossel__seta" data-carrossel-proximo aria-label="Próximo print"><svg class="icone" aria-hidden="true"><use href="#i-seta"/></svg></button>
+      </div>
+    </div>
+    <dialog class="ampliar" data-ampliar aria-label="Print ampliado">
+      <img data-ampliar-img alt="">
+      <button type="button" class="ampliar__fechar" data-ampliar-fechar aria-label="Fechar"><svg class="icone" aria-hidden="true"><use href="#i-mais"/></svg></button>
+    </dialog>
+    <div class="resultados__prova">
+      <div class="card tema-claro" data-entra>
+        <ul class="resultados__enare t-item">
+          <li><span class="bolha bolha--marcada" aria-hidden="true"><svg class="icone"><use href="#i-check"/></svg></span>1º lugar em Neurocirurgia no ENARE.</li>
+          <li><span class="bolha bolha--marcada" aria-hidden="true"><svg class="icone"><use href="#i-check"/></svg></span>3º lugar em Oftalmologia no ENARE.</li>
+          <li><span class="bolha bolha--marcada" aria-hidden="true"><svg class="icone"><use href="#i-check"/></svg></span>8º lugar em Radiologia no ENARE.</li>
+        </ul>
+      </div>
+      <div class="card tema-tonal resultados__gabarito" data-entra>
+        <span class="numero" aria-hidden="true">97%</span>
+        <p class="t-item">Acertamos 97% do Gabarito preliminar do Enamed.</p>
+        <div class="barra" aria-hidden="true"><i style="--valor: 0.97"></i></div>
+      </div>
+    </div>
+    <div class="painel tema-escuro resultados__final" data-entra>
+      <img class="resultados__logo" src="img/logo-masterclass-clara-400.webp" srcset="img/logo-masterclass-clara-400.webp 400w, img/logo-masterclass-clara-800.webp 800w" sizes="17rem" width="800" height="212" alt="Masterclass A Fórmula da Aprovação" loading="lazy">
+      <p class="t-corpo">Médicos que conquistaram suas vagas, iniciaram suas especializações e deram o próximo passo na carreira que sempre desejaram.</p>
+      <p class="t-corpo">Durante este evento, você terá acesso à estratégia de preparação por trás dessas conquistas.</p>
+      <p class="t-corpo">Se você quer fazer da sua próxima preparação o caminho para a residência médica, este é o momento de começar.</p>
+      <p class="t-h2 resultados__manifesto">A medicina que você sonhou ainda existe.</p>
+      <a class="botao" href="#" data-evento="destino" data-origem="resultados">QUERO ACESSAR A FÓRMULA DA APROVAÇÃO</a>
+    </div>
+  </div>
+</section>
+<!-- ===== fim da seção: resultados ===== -->
+
+<!-- ===== seção: duvidas ===== -->
+<section class="secao duvidas" id="duvidas">
+  <div class="container duvidas__grade">
+    <div class="duvidas__titulo" data-entra>
+      <h2 class="t-h2">Dúvidas Frequentes</h2>
+      <div class="cartao-resposta duvidas__cartao" aria-hidden="true">
+        <div><small>01</small><i></i><i></i><i class="on"></i><i></i><i></i></div>
+        <div><small>02</small><i class="on"></i><i></i><i></i><i></i><i></i></div>
+        <div><small>03</small><i></i><i></i><i></i><i class="on"></i><i></i></div>
+      </div>
+    </div>
+    <div class="sanfona" data-sanfona data-entra>
+      <details class="sanfona__item" open>
+        <summary class="sanfona__pergunta">Para quem é a Masterclass A Fórmula da Aprovação?<span class="sanfona__sinal" aria-hidden="true"></span></summary>
+        <div class="sanfona__resposta" data-resposta><p class="t-corpo">Para médicos e estudantes de medicina que desejam conquistar uma vaga na residência médica.</p></div>
+      </details>
+      <details class="sanfona__item">
+        <summary class="sanfona__pergunta">Quando e onde será?<span class="sanfona__sinal" aria-hidden="true"></span></summary>
+        <div class="sanfona__resposta" data-resposta><p class="t-corpo">No dia 26/11/2026, às 20h, em um evento totalmente online e gratuito.</p></div>
+      </details>
+      <details class="sanfona__item">
+        <summary class="sanfona__pergunta">Como garantir minha participação?<span class="sanfona__sinal" aria-hidden="true"></span></summary>
+        <div class="sanfona__resposta" data-resposta><p class="t-corpo">Realize sua inscrição nesta página para receber as orientações de acesso ao evento.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+<!-- ===== fim da seção: duvidas ===== -->
+
+</main>
+
+<!-- ===== seção: rodape ===== -->
+<footer class="rodape">
+  <div class="container">
+    <p class="t-nota">Masterclass A Fórmula da Aprovação · 2026 · Todos os direitos reservados</p>
+  </div>
+</footer>
+<!-- ===== fim da seção: rodape ===== -->
+</body>
+</html>

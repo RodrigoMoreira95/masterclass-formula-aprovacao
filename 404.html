@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<script>if (location.protocol !== 'file:') document.write('<base href="/masterclass-formula-aprovacao/">');</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Página não encontrada · Masterclass A Fórmula da Aprovação</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preload" href="fontes/plus-jakarta-sans-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fontes/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fontes/inter-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<!-- O evento da página de erro vai para o dataLayer, com o endereço que não existe e a página de onde a pessoa veio -->
+<script data-atrasar type="text/atrasado">
+window.dataLayer = window.dataLayer || [];
+window.dataLayer.push({ event: 'pagina_404', endereco: location.pathname + location.search, origem: document.referrer || '(direto)' });
+</script>
+<script>
+/* ===== carregador dos scripts ===== */
+// Todo JavaScript carrega depois da primeira interação (toque, clique, tecla, roda ou movimento do
+// mouse), na ordem da página, para não pesar na carga. O arquivo atrasado leva data-atrasar e data-src
+// no lugar do src, e o código escrito na página leva data-atrasar e type="text/atrasado". O que fica
+// fora do atraso entra do jeito normal e leva data-fora-do-atraso.
+(() => {
+  const html = document.documentElement;
+  // A classe js liga o estado inicial dos efeitos. Com o script.js atrasado, ela entra só quando ele
+  // roda, e a página aparece pronta até a primeira interação.
+  if (!document.querySelector('script[data-atrasar][data-src$="script.js"]')) html.classList.add('js');
+
+  const INTERACOES = ['pointerdown', 'keydown', 'touchstart', 'wheel', 'mousemove'];
+  let pronto = false;
+  const pendentes = [];
+  const carregar = () => {
+    INTERACOES.forEach((ev) => removeEventListener(ev, carregar, { passive: true }));
+    if (window.CriativiaAtrasado) return;
+    window.CriativiaAtrasado = true;
+    window.CriativiaInteracao = performance.now();
+    const fila = [...document.querySelectorAll('script[data-atrasar]')];
+    const proximo = () => {
+      const original = fila.shift();
+      if (!original) {
+        pronto = true;
+        pendentes.splice(0).forEach((el) => (el.tagName === 'FORM' ? el.requestSubmit() : el.click()));
+        return;
+      }
+      const novo = document.createElement('script');
+      novo.setAttribute('data-depois', '');
+      if (original.dataset.src) {
+        novo.src = original.dataset.src;
+        novo.onload = novo.onerror = proximo;
+        original.after(novo);
+      } else {
+        novo.textContent = original.textContent;
+        original.after(novo);
+        proximo();
+      }
+    };
+    proximo();
+  };
+  INTERACOES.forEach((ev) => addEventListener(ev, carregar, { passive: true }));
+
+  // Um clique num botão rastreado ou um envio de formulário antes de os scripts chegarem espera por
+  // eles e acontece logo depois, com o destino, a campanha e o evento. O clique também conta como
+  // interação, para quem navega pelo leitor de tela.
+  const segurar = (ev) => {
+    if (pronto) return;
+    const alvo = ev.type === 'submit' ? ev.target : ev.target.closest && ev.target.closest('[data-evento]');
+    if (!alvo) return;
+    ev.preventDefault();
+    if (!pendentes.includes(alvo)) pendentes.push(alvo);
+    carregar();
+  };
+  addEventListener('click', segurar, true);
+  addEventListener('submit', segurar, true);
+})();
+/* ===== fim do carregador dos scripts ===== */
+</script>
+</head>
+<body>
+<main>
+
+<!-- ===== seção: erro ===== -->
+<section class="erro" id="erro">
+  <p class="faixa-topo">EXCLUSIVO PARA MÉDICOS E ESTUDANTES DE MEDICINA QUE BUSCAM A APROVAÇÃO NA RESIDÊNCIA</p>
+  <div class="container erro__moldura">
+    <div class="painel tema-painel erro__painel">
+      <img class="erro__logo" src="img/logo-masterclass-400.webp" srcset="img/logo-masterclass-400.webp 400w, img/logo-masterclass-800.webp 800w" sizes="15rem" width="800" height="212" alt="Masterclass A Fórmula da Aprovação">
+      <div class="erro__numero" aria-hidden="true">
+        <span class="numero">404</span>
+        <span class="erro__bolhas"><span class="bolha">A</span><span class="bolha">B</span><span class="bolha">C</span><span class="bolha">D</span><span class="bolha">E</span></span>
+      </div>
+      <h1 class="t-h2 erro__titulo">Esta página não existe ou mudou de endereço</h1>
+      <p class="t-sub erro__sub">O link pode estar incompleto ou ter saído do ar. A inscrição na Masterclass A Fórmula da Aprovação continua na página principal.</p>
+      <a class="botao erro__botao" href="index.html">Ir para a página da Masterclass</a>
+      <nav class="erro__caminhos" aria-label="Outros caminhos">
+        <h2 class="etq">Outros caminhos</h2>
+        <ul>
+          <li><a class="link" href="index.html#evento">O que vou revelar durante o evento</a></li>
+          <li><a class="link" href="index.html#para-quem">Para quem é a Masterclass</a></li>
+          <li><a class="link" href="index.html#duvidas">Dúvidas</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</section>
+<!-- ===== fim da seção: erro ===== -->
+
+</main>
+
+<!-- ===== seção: rodape ===== -->
+<footer class="rodape">
+  <div class="container">
+    <p class="t-nota">Masterclass A Fórmula da Aprovação · 2026 · Todos os direitos reservados</p>
+  </div>
+</footer>
+<!-- ===== fim da seção: rodape ===== -->
+</body>
+</html>
