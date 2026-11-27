@@ -317,6 +317,53 @@
   });
 })();
 /* fim do efeito: perguntas-em-sanfona */
+/* efeito: faixa-de-frases */
+(() => {
+  const faixas = [...document.querySelectorAll('[data-faixa]')];
+  if (!faixas.length) return;
+  const montar = (faixa) => {
+    const trilho = faixa.querySelector('[data-faixa-trilho]');
+    const grupo = trilho && trilho.querySelector('[data-faixa-grupo]');
+    if (!grupo) return;
+    // Desfaz a montagem anterior, quando a largura da tela muda
+    trilho.querySelectorAll('[data-faixa-copia]').forEach((c) => c.remove());
+    grupo.querySelectorAll('[data-faixa-repeticao]').forEach((c) => c.remove());
+    // Repete as frases até o grupo passar da largura da faixa
+    const itens = [...grupo.children];
+    let voltas = 0;
+    while (grupo.scrollWidth < faixa.clientWidth && voltas < 10) {
+      itens.forEach((item) => {
+        const copia = item.cloneNode(true);
+        copia.setAttribute('data-faixa-repeticao', '');
+        copia.setAttribute('aria-hidden', 'true');
+        grupo.appendChild(copia);
+      });
+      voltas++;
+    }
+    // Um segundo grupo igual, para o loop andar metade do trilho e voltar sem emenda
+    const copia = grupo.cloneNode(true);
+    copia.setAttribute('data-faixa-copia', '');
+    copia.setAttribute('aria-hidden', 'true');
+    trilho.appendChild(copia);
+    const velocidade = +faixa.dataset.velocidade || 60;
+    faixa.style.setProperty('--faixa-duracao', (grupo.offsetWidth / velocidade) + 's');
+    faixa.setAttribute('data-pronta', '');
+  };
+  const iniciar = () => faixas.forEach(montar);
+  if (document.fonts) document.fonts.ready.then(iniciar); else iniciar();
+  let largura = window.innerWidth;
+  window.addEventListener('resize', () => {
+    if (window.innerWidth === largura) return;
+    largura = window.innerWidth;
+    iniciar();
+  });
+  if ('IntersectionObserver' in window) {
+    const ver = new IntersectionObserver((es) => es.forEach((e) => e.target.toggleAttribute('data-pausada', !e.isIntersecting)));
+    faixas.forEach((f) => ver.observe(f));
+  }
+})();
+/* fim do efeito: faixa-de-frases */
+
 /* efeito: carrossel-em-leque */
 (() => {
   const janela = document.querySelector('[data-ampliar]');
