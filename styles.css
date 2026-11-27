@@ -314,7 +314,7 @@ a { color: inherit; }
 /* Do laptop para cima: os cards ficam na coluna da direita, nas laterais do tronco, longe do rosto e das mãos */
 @media (min-width: 1025px) {
   .hero .hero-dividido__cena { align-self: stretch; }
-  .hero .hero-dividido__cartao--1 { left: 0; top: 40%; }
+  .hero .hero-dividido__cartao--1 { left: 0; top: 64%; }
   .hero .hero-dividido__cartao--2 { right: 0; left: auto; bottom: 34%; }
   /* O card dos pilares fica no canto de baixo à direita, sobre a poltrona, para não cobrir as mãos dele */
   .hero .hero-dividido__cartao--3 { left: auto; right: 0; bottom: 0; }
@@ -389,45 +389,47 @@ a { color: inherit; }
 /* ===== fim da seção: formula ===== */
 
 /* ===== seção: evento ===== */
-/* Três cards de vidro de larguras diferentes, ligados pela linha das etapas em dourado, com um objeto dourado saindo do
-   pé de cada card sobre o brilho. A altura que sobra fica entre o texto e o objeto. */
+/* Três cards de vidro de larguras diferentes, ligados pela linha das etapas em dourado, com um objeto em materiais mistos
+   inteiro dentro de cada card, centralizado no espaço que sobra embaixo do texto, sobre o brilho (pedido do cliente em
+   27/11/2026: a borda do card não corta mais o objeto). */
 .evento .evento__etapas { --trilha-guia: rgb(231 207 125 / 0.22); --trilha-linha: var(--cor-ouro-forte); --trilha-cor: var(--cor-ouro-forte); display: grid; grid-template-columns: 1.2fr 1fr 1.1fr; gap: var(--w-calha); align-items: stretch; }
 .evento .etapa { display: grid; grid-template-rows: auto 1fr; justify-items: center; gap: var(--e-3); }
 .evento .etapa__no { width: 1rem; height: 1rem; border-radius: 50%; background: var(--cor-fundo-1); }
 .etapa__card { display: flex; flex-direction: column; width: 100%; overflow: hidden; }
 .etapa__card ul { display: grid; gap: var(--e-1); margin-top: var(--e-2); list-style: none; }
-/* O objeto tem o tamanho pela altura, porque os formatos são diferentes, e é cortado pela borda do card */
-.etapa__visual { position: relative; height: 13rem; margin: auto -1.75rem -1.75rem; }
-.etapa__visual::before { content: ""; position: absolute; left: 50%; top: 0; width: 22rem; aspect-ratio: 1; translate: -50% 0; background: var(--brilho-ouro); pointer-events: none; }
-.etapa__visual img { position: absolute; top: var(--e-3); left: 50%; width: auto; max-width: 88%; height: var(--objeto-altura, 13rem); object-fit: contain; object-position: top; translate: -50% 0; }
+/* O objeto tem o tamanho pela altura, porque os formatos são diferentes, e fica inteiro, com folga até a borda do card */
+.etapa__visual { position: relative; flex: 1; display: grid; place-items: center; min-height: 13rem; margin-top: var(--e-3); }
+.etapa__visual::before { content: ""; position: absolute; left: 50%; top: 50%; width: 20rem; aspect-ratio: 1; translate: -50% -50%; background: var(--brilho-ouro); pointer-events: none; }
+.etapa__visual img { position: relative; width: auto; max-width: 85%; height: 11rem; object-fit: contain; }
 @media (max-width: 1024px) {
   .evento .evento__etapas { grid-template-columns: minmax(0, 1fr); gap: var(--e-3); }
   .evento .etapa { grid-template-columns: 1rem minmax(0, 1fr); grid-template-rows: auto; justify-items: start; align-items: start; gap: var(--e-2); }
   .evento .etapa__no { margin-top: var(--e-4); }
-  .etapa__visual { height: 11rem; }
+  .etapa__visual { min-height: 11rem; }
+  .etapa__visual img { height: 9.5rem; }
 }
 @media (max-width: 767px) {
   .evento .etapa__no { margin-top: var(--e-3); }
-  .etapa__visual { height: 10rem; margin: auto calc(var(--e-3) * -1) calc(var(--e-3) * -1); }
-  .etapa__visual img { top: var(--e-2); height: calc(var(--objeto-altura, 13rem) * 0.85); }
+  .etapa__visual { min-height: 10rem; margin-top: var(--e-2); }
+  .etapa__visual img { height: 8.5rem; }
 }
 /* ===== fim da seção: evento ===== */
 
 /* ===== seção: para-quem ===== */
-/* Bento: 7 + 5 em cima e 4 + 4 + 4 embaixo. Cada card de vidro tem a bolha, o texto e, no pé, um objeto dourado do
-   perfil sobre o brilho, como os cards do evento. */
+/* Bento: 7 + 5 em cima e 4 + 4 + 4 embaixo. Cada card de vidro tem a bolha, o texto e, embaixo, um objeto do perfil
+   em materiais mistos, inteiro e centralizado no espaço que sobra, sobre o brilho, como os cards do evento. */
 .para-quem .bento { --bento-espaco: var(--w-calha); --bento-linha: 14rem; }
 .para-quem__card { display: flex; flex-direction: column; gap: var(--e-3); }
 .para-quem__card .t-corpo { margin-top: var(--e-1); }
-.para-quem__visual { position: relative; height: 11rem; margin: auto -1.75rem -1.75rem; }
-.para-quem__visual::before { content: ""; position: absolute; left: 50%; top: 0; width: 18rem; aspect-ratio: 1; translate: -50% 0; background: var(--brilho-ouro); pointer-events: none; }
-.para-quem__visual img { position: absolute; top: var(--e-2); left: 50%; width: auto; max-width: 90%; height: var(--objeto-altura, 12rem); object-fit: contain; object-position: top; translate: -50% 0; }
+.para-quem__visual { position: relative; flex: 1; display: grid; place-items: center; min-height: 12rem; }
+.para-quem__visual::before { content: ""; position: absolute; left: 50%; top: 50%; width: 17rem; aspect-ratio: 1; translate: -50% -50%; background: var(--brilho-ouro); pointer-events: none; }
+.para-quem__visual img { position: relative; width: auto; max-width: 85%; height: 10rem; object-fit: contain; }
 @media (min-width: 768px) and (max-width: 1024px) {
   .para-quem .bento__card.bento--7 { grid-column: span 2; }
 }
 @media (max-width: 767px) {
-  .para-quem__visual { height: 9rem; margin: auto calc(var(--e-3) * -1) calc(var(--e-3) * -1); }
-  .para-quem__visual img { height: calc(var(--objeto-altura, 12rem) * 0.82); }
+  .para-quem__visual { min-height: 10rem; }
+  .para-quem__visual img { height: 8.5rem; }
 }
 /* ===== fim da seção: para-quem ===== */
 
@@ -454,6 +456,8 @@ a { color: inherit; }
   .quem__img { max-height: 24rem; }
   .quem__cartao { bottom: var(--e-2); }
 }
+/* As palavras-chave da história ficam em dourado, para o leitor que só passa os olhos pegar a trajetória (pedido do cliente em 27/11/2026) */
+.quem .t-corpo b { color: var(--cor-ouro); }
 /* ===== fim da seção: quem ===== */
 
 /* ===== seção: resultados ===== */
